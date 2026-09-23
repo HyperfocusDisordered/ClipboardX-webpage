@@ -27,6 +27,12 @@
     font-weight: 600;
   }
 
+  header .version {
+    margin: 8px 0 0;
+    font-size: 15px;
+    color: #6e6e73;
+  }
+
   nav {
     background-color: #ffffff;
     border-bottom: 1px solid #d2d2d7;
@@ -120,18 +126,45 @@
 
 <header>
   <h1>ClipboardX User Guide</h1>
+  <p class="version">ClipboardX 1.8.0</p>
 </header>
 
 <main>
-  <section id="instant-preview">
-    <h2>Instant Preview</h2>
-    <p><strong>Shortcut:</strong> <code>Tab</code></p>
-    <p>While browsing clipboard items, hold <kbd>Tab</kbd> or zoom into an item to preview it for detailed inspection or specific actions.</p>
-  </section>
   <section id="showing-clipboardx">
     <h2>Show ClipboardX</h2>
     <p><strong>Shortcut:</strong> <code>⌥V</code> (Option + V)</p>
     <p>Press <code>⌥V</code> to open ClipboardX under your cursor. Access your clipboard history without disrupting workflow.</p>
+    <p>Every global shortcut in this guide is a default. You can change any of them in Preferences → Global Shortcuts.</p>
+  </section>
+  <section id="instant-preview">
+    <h2>Instant Preview</h2>
+    <p><strong>Shortcut:</strong> <code>Tab</code> to peek, <code>Space</code> or a click to pin</p>
+    <p>Hold <code>Tab</code> to preview the selected item, release to close. Press <code>Space</code> or click the preview to pin it open. Pinching the grid down to one column opens the preview too.</p>
+    <p>Inside a pinned preview, pinch to zoom up to 20× and scroll with two fingers to pan.</p>
+  </section>
+  <section id="rich-previews">
+    <h2>Rich Previews</h2>
+    <p>ClipboardX shows most things as they really are:</p>
+    <ul>
+      <li>Markdown, HTML and RTF documents render as formatted documents, fully offline.</li>
+      <li>Code files and copied code get syntax highlighting.</li>
+      <li>Links open as live, interactive pages.</li>
+      <li>Folders show their contents.</li>
+      <li>Audio shows its waveform, video plays right in the preview.</li>
+    </ul>
+  </section>
+  <section id="search">
+    <h2>Search</h2>
+    <p><strong>Shortcut:</strong> just start typing, or <code>⌘F</code></p>
+    <p>Type anywhere in the window and your text goes into the search field.</p>
+    <ul>
+      <li><strong>Quick tags:</strong> hover the search bar to show the tag buttons: <code>#text</code> <code>#img</code> <code>#link</code> <code>#file</code> <code>#folder</code> <code>#document</code> <code>#video</code> <code>#audio</code> <code>#color</code> <code>#email</code> <code>#phone</code>. Click one to filter by it.</li>
+      <li><strong>Combine terms:</strong> a space means AND, <code>|</code> means OR, <code>!</code> excludes, and parentheses group. For example <code>#img | #video</code> or <code>invoice !#img</code>.</li>
+      <li><strong>By app:</strong> <code>#safari</code> or <code>#xcode</code> finds what you copied in that app.</li>
+      <li><strong>By folder or extension:</strong> <code>/Downloads</code> or <code>.pdf</code> finds matching files.</li>
+      <li><strong>Text inside images:</strong> screenshots and photos are searchable by the text in them.</li>
+      <li><strong>Sort:</strong> the round button next to the tags switches between Last Copy, First Copy and Frequency.</li>
+    </ul>
   </section>
   <section id="flash-paste">
     <h2>Flash Paste with ⌘V</h2>
@@ -159,6 +192,7 @@
     <p><strong>Global Shortcut:</strong> <code>⌥T</code> (Option + T)</p>
     <p>Instantly paste last copied item as AI-recognized text. Perfect for getting text from screenshots, photos, or any other images without manual retyping.</p>
     <p><strong>Alternative with Flash Paste:</strong> Use <code>⌘V V T</code> + release to select any image from your clipboard history and extract text from it.</p>
+    <p>While ClipboardX is open, <code>⌘T</code> pastes the selected item as plain or AI-recognized text.</p>
   </section>
   <section id="grab-and-drop">
     <h2>Grab&Drop</h2>
@@ -174,7 +208,7 @@
   <section id="snapshot-area">
     <h2>Smart Snapshot Area</h2>
     <p><strong>Shortcut:</strong> <code>⌥S</code> (Option + S)</p>
-    <p>Hold <code>⌥S</code> and move your mouse to select an area. Release to capture and save the snapshot to your clipboard.</p>
+    <p>Hold <code>⌥S</code> and move your mouse to select an area. Release to capture and save the snapshot to your clipboard. Release without moving the mouse to capture the whole screen.</p>
   </section>
   <section id="snapshot-and-paste-text">
     <h2>Snapshot & Paste as Text</h2>
@@ -201,6 +235,21 @@
     <p>
       Start and stop screen recordings effortlessly. Move your mouse to select the desired recording area while holding <code>⌥R</code>.
     </p>
+    <ul>
+      <li><code>⌥⇧R</code> records in high quality, <code>⌘⌥⌃R</code> in the highest quality.</li>
+      <li><code>⌥⌃R</code> records without sound.</li>
+      <li>In Preferences you choose whether recordings capture your microphone or your Mac's audio output.</li>
+    </ul>
+    <p>Finished recordings land at the top of your history and are saved to <code>~/Movies/ScreenRecordings</code>.</p>
+  </section>
+  <section id="voice-memo-and-sample-audio">
+    <h2>Voice Memo &amp; Sample Audio</h2>
+    <p><strong>Shortcuts:</strong> <code>⌥⇧A</code> Voice Memo, <code>⌥⌃A</code> Sample Audio</p>
+    <ul>
+      <li><strong>Voice Memo:</strong> press <code>⌥⇧A</code> to record from your microphone, press again to stop.</li>
+      <li><strong>Sample Audio:</strong> press <code>⌥⌃A</code> to record whatever your Mac is playing as lossless WAV, press again to stop.</li>
+    </ul>
+    <p>Both land at the top of your history, ready to paste or drop.</p>
   </section>
   <section id="multiple-selection">
     <h2>Better Multiple Selection</h2>
@@ -212,10 +261,89 @@
     <p><strong>Shortcut:</strong> <code>⌥C</code> (Option + C)</p>
     <p>Hold <code>⌥C</code> and move your mouse to pick the color under the cursor. Release to copy the color code to your clipboard.</p>
   </section>
+  <section id="edit-images">
+    <h2>Draw on Images</h2>
+    <p>Pin the preview of an image, then:</p>
+    <ul>
+      <li>Hold <code>⌃</code> and move the mouse to draw, or just drag.</li>
+      <li>Hold <code>⇧</code> and drag to select an area to crop.</li>
+      <li><code>⌃−</code> / <code>⌃+</code> change the pencil size, <code>⌘Z</code> undoes a stroke.</li>
+    </ul>
+    <p>Press <code>⌘C</code> to copy the result as a new item, or <code>Enter</code> to paste it. Right-click the preview to save a copy or save the changes into the item.</p>
+  </section>
+  <section id="trim-audio-and-video">
+    <h2>Trim Audio &amp; Video</h2>
+    <p>Pin the preview of an audio or video item, then:</p>
+    <ul>
+      <li>Hold <code>⇧</code> and drag on the timeline to select a part, or drag the trim handles.</li>
+      <li>Hold <code>⌥</code> and move the mouse to scrub through the sound, like moving a record by hand.</li>
+    </ul>
+    <p>Press <code>⌘C</code> to copy just the selected part as a new item, or <code>Enter</code> to paste it.</p>
+  </section>
+  <section id="sequential-paste">
+    <h2>Sequential Paste</h2>
+    <p><strong>Shortcuts:</strong> <code>⌃⌥V</code> Sequential Paste, <code>⌃⌥C</code> Sequential Copy</p>
+    <ol>
+      <li><strong>Copy several things in a row</strong>, less than 15 seconds apart.</li>
+      <li><strong>Press <code>⌃⌥V</code> repeatedly:</strong> each press pastes the next one, oldest first.</li>
+    </ol>
+    <p><code>⌃⌥C</code> copies like <code>⌘C</code> but keeps repeated identical copies as separate items, so a sequence can contain the same thing twice.</p>
+  </section>
+  <section id="deep-copy">
+    <h2>Deep Copy</h2>
+    <p><strong>Shortcut:</strong> <code>⌘⌃C</code></p>
+    <p>Select a folder in Finder and press <code>⌘⌃C</code>. After a few seconds every file and subfolder inside it appears in ClipboardX as its own item, all selected, ready to search, preview or drop.</p>
+  </section>
+  <section id="copy-as">
+    <h2>Copy As &amp; Paste As</h2>
+    <p>Right-click any item:</p>
+    <ul>
+      <li><strong>Copy As → File</strong> turns copied text or an image into a real file.</li>
+      <li><strong>Copy As → Path</strong> copies the paths of the selected files as text.</li>
+      <li><strong>Copy As → PNG, JPEG, HEIC, PDF</strong> converts images, and <strong>AI Recognized Text</strong> copies the text in an image.</li>
+      <li><strong>Paste As</strong> pastes as plain or AI-recognized text (<code>⌘T</code>), as code or path (<code>⌘⌥T</code>), or as an image (<code>⌘I</code>).</li>
+      <li><strong>Move to Trash</strong> deletes the file itself, not just the history item.</li>
+    </ul>
+  </section>
+  <section id="autocopy-folders">
+    <h2>Autocopy Folders</h2>
+    <p>New files in your Desktop, Downloads, Documents, Pictures, Screenshots and Screen Recordings folders appear in ClipboardX on their own. Add or remove folders in Preferences → Autocopy Folders.</p>
+  </section>
+  <section id="grid">
+    <h2>Browse the Grid</h2>
+    <ul>
+      <li><code>⌘-</code> shows more columns, <code>⌘+</code> fewer. You can also pinch.</li>
+      <li>While you scroll, a label under the search bar shows the date of the items you're looking at.</li>
+      <li>After scrolling far down, a round button takes you back to the top.</li>
+    </ul>
+  </section>
+  <section id="window-shortcuts">
+    <h2>Shortcuts While ClipboardX Is Open</h2>
+    <ul>
+      <li><code>Enter</code> paste, <code>⌘Enter</code> open in its app, <code>⌥Enter</code> reveal in Finder</li>
+      <li><code>⌘1</code>…<code>⌘9</code> select an item by position</li>
+      <li><code>⌘C</code> copy, <code>⌘⌫</code> delete from history, <code>⌘Z</code> / <code>⌘⇧Z</code> undo and redo</li>
+      <li><code>⌘R</code> reload the preview</li>
+      <li><code>⌥F</code> full screen, <code>Esc</code> close</li>
+      <li><code>⌘,</code> Preferences, <code>⌥?</code> this guide</li>
+    </ul>
+  </section>
+  <section id="themes">
+    <h2>Themes &amp; Liquid Glass</h2>
+    <p>Pick one of 19 built-in themes or make your own in Preferences → Themes. On macOS 26, Liquid Glass for the window and its content can be turned on or off in Preferences → Window.</p>
+  </section>
+  <section id="ai-agents">
+    <h2>AI Agents</h2>
+    <p>Let your AI agent hand you its work through ClipboardX. Every file, image, link and command it makes lands in your history right away, with a rich preview, one keystroke away.</p>
+    <ol>
+      <li>Open Preferences → AI Agents and click <strong>Copy System Prompt Addition</strong>.</li>
+      <li>Paste it into your agent's system prompt or an always-loaded file such as <code>AGENTS.md</code> or <code>CLAUDE.md</code>.</li>
+    </ol>
+  </section>
 </main>
 
 <footer>
-  <p>© 2024 ClipboardX. All rights reserved.</p>
+  <p>© 2024–2026 ClipboardX. All rights reserved.</p>
 </footer>
 
 </body>
